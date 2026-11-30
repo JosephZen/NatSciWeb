@@ -386,18 +386,22 @@ export default function ScrapbookModal({
                     &ldquo;Field observations, pressed leaves, and natural wonders documented across our campus.&rdquo;
                   </p>
 
-                  <div className="pt-2 sm:pt-4">
-                    <button
-                      onClick={() => {
-                        playTurn();
-                        setShowCover(false);
-                      }}
-                      className="group inline-flex items-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-r from-forest-800 via-forest-700 to-forest-800 text-parchment-100 font-serif font-bold text-sm sm:text-base shadow-xl hover:from-forest-700 hover:to-forest-600 hover:scale-105 active:scale-95 transition-all border border-emerald-400/30"
-                    >
-                      <BookOpen className="h-5 w-5 text-amber-300 group-hover:rotate-12 transition-transform" />
-                      <span>Open Journal to Page 1 ({speciesList[0].commonName})</span>
-                    </button>
-                  </div>
+                    <div className="pt-2 sm:pt-4">
+                      <button
+                        onClick={() => {
+                          playTurn();
+                          setShowCover(false);
+                        }}
+                        className="group inline-flex items-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-r from-forest-800 via-forest-700 to-forest-800 text-parchment-100 font-serif font-bold text-sm sm:text-base shadow-xl hover:from-forest-700 hover:to-forest-600 hover:scale-105 active:scale-95 transition-all border border-emerald-400/30"
+                      >
+                        <BookOpen className="h-5 w-5 text-amber-300 group-hover:rotate-12 transition-transform" />
+                        <span>
+                          {currentIndex === 0
+                            ? `Open Journal to Page 1 (${speciesList[0].commonName})`
+                            : `Continue Reading Page ${currentIndex + 1} (${speciesList[currentIndex].commonName})`}
+                        </span>
+                      </button>
+                    </div>
 
                   {/* Playful student scribbles */}
                   <div className="flex items-center justify-between pt-2 border-t border-parchment-300 text-[11px] font-mono text-stone-600">
@@ -584,6 +588,22 @@ export default function ScrapbookModal({
                             <p className="text-xs sm:text-sm font-serif italic text-forest-700 font-medium">
                               {current.scientificName}
                             </p>
+                            {(current.greekName || current.latinName) && (
+                              <div className="mt-2 p-2 rounded-lg bg-[#ECE4D0] border border-parchment-400/80 text-[11px] sm:text-xs text-stone-800 space-y-1">
+                                {current.greekName && (
+                                  <div>
+                                    <span className="font-bold text-forest-900 font-mono text-[10px] uppercase tracking-wide">🏛️ Greek Root: </span>
+                                    <span className="font-serif italic">{current.greekName}</span>
+                                  </div>
+                                )}
+                                {current.latinName && (
+                                  <div>
+                                    <span className="font-bold text-forest-900 font-mono text-[10px] uppercase tracking-wide">📜 Latin Meaning: </span>
+                                    <span className="font-serif italic">{current.latinName}</span>
+                                  </div>
+                                )}
+                              </div>
+                            )}
                           </div>
 
                           {/* Description Section */}

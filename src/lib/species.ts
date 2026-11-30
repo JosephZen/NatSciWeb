@@ -8,6 +8,8 @@ export type SpeciesItem = {
   commonName: string;
   scientificName: string;
   category: string;
+  greekName?: string;
+  latinName?: string;
   origin: string;
   description: string;
   funFact: string;
@@ -26,6 +28,8 @@ export async function getSpeciesList(): Promise<{ data: SpeciesItem[]; source: "
           commonName: r.commonName,
           scientificName: r.scientificName,
           category: r.category,
+          greekName: r.greekName ?? undefined,
+          latinName: r.latinName ?? undefined,
           origin: r.origin,
           description: r.description,
           funFact: r.funFact,

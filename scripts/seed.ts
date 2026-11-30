@@ -37,6 +37,8 @@ async function main() {
     commonName: item.commonName,
     scientificName: item.scientificName,
     category: item.category,
+    greekName: item.greekName ?? null,
+    latinName: item.latinName ?? null,
     origin: item.origin,
     description: item.description,
     funFact: item.funFact,
@@ -53,6 +55,8 @@ async function main() {
       common_name VARCHAR(255) NOT NULL,
       scientific_name VARCHAR(255) NOT NULL,
       category VARCHAR(100) NOT NULL,
+      greek_name TEXT,
+      latin_name TEXT,
       origin TEXT NOT NULL,
       description TEXT NOT NULL,
       fun_fact TEXT NOT NULL,
@@ -64,12 +68,14 @@ async function main() {
   // Upsert all items
   for (const item of items) {
     await sql`
-      INSERT INTO species (id, slug, common_name, scientific_name, category, origin, description, fun_fact, image_path)
-      VALUES (${item.id}, ${item.slug}, ${item.commonName}, ${item.scientificName}, ${item.category}, ${item.origin}, ${item.description}, ${item.funFact}, ${item.imagePath})
+      INSERT INTO species (id, slug, common_name, scientific_name, category, greek_name, latin_name, origin, description, fun_fact, image_path)
+      VALUES (${item.id}, ${item.slug}, ${item.commonName}, ${item.scientificName}, ${item.category}, ${item.greekName}, ${item.latinName}, ${item.origin}, ${item.description}, ${item.funFact}, ${item.imagePath})
       ON CONFLICT (slug) DO UPDATE SET
         common_name = EXCLUDED.common_name,
         scientific_name = EXCLUDED.scientific_name,
         category = EXCLUDED.category,
+        greek_name = EXCLUDED.greek_name,
+        latin_name = EXCLUDED.latin_name,
         origin = EXCLUDED.origin,
         description = EXCLUDED.description,
         fun_fact = EXCLUDED.fun_fact,

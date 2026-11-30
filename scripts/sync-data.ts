@@ -7,6 +7,8 @@ interface SpeciesRecord {
   commonName: string;
   scientificName: string;
   category: string;
+  greekName?: string;
+  latinName?: string;
   origin: string;
   description: string;
   funFact: string;

@@ -39,6 +39,8 @@ export default function CatalogView({
         !q ||
         item.commonName.toLowerCase().includes(q) ||
         item.scientificName.toLowerCase().includes(q) ||
+        (item.greekName && item.greekName.toLowerCase().includes(q)) ||
+        (item.latinName && item.latinName.toLowerCase().includes(q)) ||
         item.origin.toLowerCase().includes(q) ||
         item.description.toLowerCase().includes(q) ||
         item.funFact.toLowerCase().includes(q);
@@ -256,6 +258,28 @@ export default function CatalogView({
                       </p>
                     </div>
 
+                    {/* Etymology / Roots */}
+                    {(item.greekName || item.latinName) && (
+                      <div className="mb-3 text-[11px] leading-relaxed bg-[#F0EBE1] p-2.5 rounded-lg border border-parchment-300 text-stone-800 space-y-1">
+                        {item.greekName && (
+                          <div>
+                            <span className="font-bold text-forest-900 font-mono text-[10px] uppercase tracking-wider block sm:inline sm:mr-1">
+                              Greek Root:
+                            </span>
+                            <span className="font-serif italic">{item.greekName}</span>
+                          </div>
+                        )}
+                        {item.latinName && (
+                          <div>
+                            <span className="font-bold text-forest-900 font-mono text-[10px] uppercase tracking-wider block sm:inline sm:mr-1">
+                              Latin Meaning:
+                            </span>
+                            <span className="font-serif italic">{item.latinName}</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     {/* Origin */}
                     <div className="mb-3 text-xs leading-relaxed text-stone-700">
                       <span className="font-bold text-bark-900">Origin: </span>
@@ -338,6 +362,22 @@ export default function CatalogView({
                           <span className="font-sans font-bold not-italic text-stone-600">Scientific Name: </span>
                           {item.scientificName}
                         </p>
+                        {(item.greekName || item.latinName) && (
+                          <div className="mt-1.5 text-xs bg-[#F0EBE1] p-2 rounded-lg border border-parchment-300 text-stone-800 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                            {item.greekName && (
+                              <div>
+                                <span className="font-bold text-forest-900 font-mono text-[10px] uppercase tracking-wider mr-1">Greek Root:</span>
+                                <span className="font-serif italic">{item.greekName}</span>
+                              </div>
+                            )}
+                            {item.latinName && (
+                              <div>
+                                <span className="font-bold text-forest-900 font-mono text-[10px] uppercase tracking-wider mr-1">Latin Meaning:</span>
+                                <span className="font-serif italic">{item.latinName}</span>
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       <button
