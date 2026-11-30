@@ -405,8 +405,8 @@ export default function ScrapbookModal({
 
                   {/* Playful student scribbles */}
                   <div className="flex items-center justify-between pt-2 border-t border-parchment-300 text-[11px] font-mono text-stone-600">
-                    <span>Expedition Specimen Log #001–#060</span>
-                    <span className="text-forest-700 font-bold">✔ 60 Species Documented</span>
+                    <span>Expedition Specimen Log #001–#{speciesList.length.toString().padStart(3, "0")}</span>
+                    <span className="text-forest-700 font-bold">✔ {speciesList.length} Species Documented</span>
                   </div>
                 </div>
 

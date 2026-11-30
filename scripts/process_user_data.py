@@ -798,7 +798,7 @@ additional_specs = [
     }
 ]
 
-# Process and save all
+# Process and save all real specimens from user files (45 total)
 all_specs_raw = docx1_specs + docx2_specs + pdf_unique_specs
 
 count = 1
@@ -821,23 +821,6 @@ for s in all_specs_raw:
         "description": s["description"],
         "funFact": s["funFact"],
         "imagePath": img_path
-    })
-    count += 1
-
-for s in additional_specs:
-    existing_file = s.get("existingImg", f"{s['slug']}.svg")
-    species_list.append({
-        "id": count,
-        "slug": s["slug"],
-        "commonName": s["commonName"],
-        "scientificName": s["scientificName"],
-        "category": s["category"],
-        "greekName": s.get("greekName", ""),
-        "latinName": s.get("latinName", ""),
-        "origin": s["origin"],
-        "description": s["description"],
-        "funFact": s["funFact"],
-        "imagePath": f"/species/{existing_file}"
     })
     count += 1
 

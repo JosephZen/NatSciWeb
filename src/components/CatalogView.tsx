@@ -58,7 +58,7 @@ export default function CatalogView({
           <Leaf className="h-3.5 w-3.5" />
           <span>Campus Biodiversity Catalog</span>
           <span className="text-parchment-400">•</span>
-          <span className="text-parchment-200">60 Unique Species</span>
+          <span className="text-parchment-200">{speciesList.length} Unique Species</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-serif font-black text-parchment-100 tracking-tight drop-shadow-md">

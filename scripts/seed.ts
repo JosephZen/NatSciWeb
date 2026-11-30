@@ -83,7 +83,7 @@ async function main() {
     `;
   }
 
-  console.log("🎉 Successfully seeded 60 species into Neon Postgres!");
+  console.log(`🎉 Successfully seeded ${items.length} species into Neon Postgres!`);
 }
 
 main().catch((err) => {

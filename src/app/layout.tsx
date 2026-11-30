@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Picture Book of Wild Life and Plants | Campus Natural Science Catalog",
-  description: "A full-stack interactive biodiversity field guide with 60 unique campus plants, insects, arachnids, and wildlife specimens, featuring an animated scrapbook experience.",
+  description: "A full-stack interactive biodiversity field guide with 45 unique campus plants, insects, arachnids, and wildlife specimens, featuring an animated scrapbook experience.",
 };
 
 export default function RootLayout({
